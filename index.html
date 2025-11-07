@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LampRP — Garry's Mod Roleplay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e6e6e6;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff6b35;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.7));
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #e6e6e6;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.imgur.com/5G2lQqL.jpg') center/cover no-repeat;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 107, 53, 0.8), 0 0 30px rgba(255, 107, 53, 0.6);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #ff6b35, #f7931e);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+            font-size: 1.1rem;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+            background: linear-gradient(to right, #ff5a23, #f58c0f);
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .features {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
+            color: #ff6b35;
+            position: relative;
+        }
+
+        .features h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: rgba(30, 30, 46, 0.8);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: #ff6b35;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff6b35, #f7931e);
+        }
+
+        .feature-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 10px;
+            width: 200px;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+        }
+
+        .stat-box p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .rules {
+            padding: 6rem 2rem;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .rules h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
+            color: #ff6b35;
+            position: relative;
+        }
+
+        .rules h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .rules-list {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .rules-list li {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(30, 30, 46, 0.7);
+            border-radius: 10px;
+            border-left: 5px solid #ff6b35;
+            transition: transform 0.3s;
+        }
+
+        .rules-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .server-info {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .server-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: #ff6b35;
+        }
+
+        .server-details {
+            background: rgba(30, 30, 46, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .server-ip {
+            font-size: 2rem;
+            color: #ff6b35;
+            margin: 1.5rem 0;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .connect-instructions {
+            margin-top: 2rem;
+            text-align: left;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .connect-instructions h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .connect-instructions ol {
+            padding-left: 1.5rem;
+        }
+
+        .connect-instructions li {
+            margin-bottom: 0.8rem;
+        }
+
+        .server-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .status-indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .status-text {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 2px solid #ff6b35;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #ff6b35;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: #f7931e;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23ff6b35'/%3E%3Cpath d='M30 50 L50 30 L70 50 L50 70 Z' fill='white'/%3E%3C/svg%3E" alt="LampRP">
+            <h1>LampRP</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#features">Особенности</a></li>
+                <li><a href="#rules">Правила</a></li>
+                <li><a href="#connect">Подключиться</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Добро пожаловать в LampRP!</h2>
+            <p>Уникальный Garry's Mod сервер с глубокой проработкой ролевой игры, динамичной экономикой и живым сообществом.</p>
+            <div>
+                <a href="steam://connect/185.97.255.43:27319" class="btn"><i class="fab fa-steam"></i> Подключиться через Steam</a>
+                <a href="#connect" class="btn"><i class="fas fa-server"></i> Подробнее о подключении</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Почему выбирают нас?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Реалистичная экономика</h3>
+                <p>Рынок недвижимости, бизнесы, зарплаты и налоги — создайте свой путь к успеху!</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-user-shield"></i>
+                <h3>Продуманный антитвинк</h3>
+                <p>Система верификации и ограничений для честной игры без альтернативных аккаунтов.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users-cog"></i>
+                <h3>Активная администрация</h3>
+                <p>Оперативная поддержка 24/7 и честное решение конфликтов.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Уникальные локации</h3>
+                <p>Собственные карты и интерьеры, созданные специально для LampRP.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>5000+</h3>
+                <p>Активных игроков</p>
+            </div>
+            <div class="stat-box">
+                <h3>99.9%</h3>
+                <p>Время работы</p>
+            </div>
+            <div class="stat-box">
+                <h3>5+</h3>
+                <p>Лет работы</p>
+            </div>
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Поддержка</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="rules" id="rules">
+        <h2>Основные правила</h2>
+        <ul class="rules-list">
+            <li><i class="fas fa-exclamation-triangle"></i> Запрещена мета-игра и использование информации из вне персонажа (метагейминг)</li>
+            <li><i class="fas fa-exclamation-triangle"></i> Обязательна глубокая ролевая игра — запрещен фридам</li>
+            <li><i class="fas fa-exclamation-triangle"></i> Нельзя использовать баги и глюки игры в своих интересах</li>
+            <li><i class="fas fa-exclamation-triangle"></i> Уважение к другим игрокам и администраторам — основа нашего сообщества</li>
+            <li><i class="fas fa-exclamation-triangle"></i> Запрещена реклама других проектов без разрешения администрации</li>
+        </ul>
+    </section>
+
+    <section class="server-info" id="connect">
+        <h2>Подключиться к серверу</h2>
+        <div class="server-details">
+            <h3>IP сервера:</h3>
+            <div class="server-ip">185.97.255.43:27319</div>
+            
+            <div class="server-status">
+                <div class="status-indicator"></div>
+                <div class="status-text">Сервер онлайн</div>
+            </div>
+            
+            <div style="margin: 2rem 0;">
+                <a href="steam://connect/185.97.255.43:27319" class="btn" style="padding: 12px 30px;"><i class="fab fa-steam"></i> Подключиться через Steam</a>
+            </div>
+            
+            <div class="connect-instructions">
+                <h3>Как подключиться:</h3>
+                <ol>
+                    <li>Запустите Garry's Mod через Steam</li>
+                    <li>Нажмите "Играть" → "Найти сервер" → "Интернет"</li>
+                    <li>В строке поиска введите IP: 185.97.255.43:27319</li>
+                    <li>Нажмите "Обновить" и выберите сервер в списке</li>
+                    <li>Нажмите "Присоединиться"</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-steam"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2025 LampRP. Все права защищены. Garry's Mod — игра разработана Valve Corporation.</p>
+        <p>Сайт разработан для проекта LampRP в Garry's Mod</p>
+    </footer>
+</body>
+</html>
+
