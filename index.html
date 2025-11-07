@@ -18,6 +18,41 @@
             color: #e6e6e6;
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.5);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
         }
 
         header {
@@ -120,6 +155,7 @@
             font-size: 1.4rem;
             margin-bottom: 2.5rem;
             max-width: 800px;
+            animation: fadeInUp 1s ease;
         }
 
         .btn {
@@ -160,6 +196,7 @@
             margin-bottom: 4rem;
             color: #ff6b35;
             position: relative;
+            animation: fadeInUp 1s ease;
         }
 
         .features h2::after {
@@ -189,7 +226,15 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s forwards;
         }
+
+        .feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.6s; }
+        .feature-card:nth-child(4) { animation-delay: 0.8s; }
 
         .feature-card:hover {
             transform: translateY(-10px);
@@ -233,6 +278,7 @@
             background: rgba(255, 107, 53, 0.1);
             border-radius: 10px;
             width: 200px;
+            animation: fadeInUp 1s ease;
         }
 
         .stat-box h3 {
@@ -256,6 +302,7 @@
             margin-bottom: 4rem;
             color: #ff6b35;
             position: relative;
+            animation: fadeInUp 1s ease;
         }
 
         .rules h2::after {
@@ -283,7 +330,15 @@
             border-radius: 10px;
             border-left: 5px solid #ff6b35;
             transition: transform 0.3s;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
         }
+
+        .rules-list li:nth-child(1) { animation-delay: 0.2s; }
+        .rules-list li:nth-child(2) { animation-delay: 0.4s; }
+        .rules-list li:nth-child(3) { animation-delay: 0.6s; }
+        .rules-list li:nth-child(4) { animation-delay: 0.8s; }
+        .rules-list li:nth-child(5) { animation-delay: 1s; }
 
         .rules-list li:hover {
             transform: translateX(10px);
@@ -299,6 +354,7 @@
             font-size: 2.8rem;
             margin-bottom: 2rem;
             color: #ff6b35;
+            animation: fadeInUp 1s ease;
         }
 
         .server-details {
@@ -308,6 +364,7 @@
             padding: 2.5rem;
             border-radius: 15px;
             border: 1px solid rgba(255, 107, 53, 0.3);
+            animation: slideUp 1s ease;
         }
 
         .server-ip {
@@ -373,21 +430,39 @@
             margin-top: 3rem;
         }
 
-        .social-links {
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links a {
+        .discord-link {
             display: inline-block;
-            margin: 0 10px;
-            color: #ff6b35;
-            font-size: 1.8rem;
-            transition: transform 0.3s;
+            margin: 1rem 0;
+            color: #7289DA;
+            font-size: 2.5rem;
+            transition: transform 0.3s, color 0.3s;
         }
 
-        .social-links a:hover {
+        .discord-link:hover {
             transform: translateY(-5px);
-            color: #f7931e;
+            color: #5b6eae;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 768px) {
@@ -419,6 +494,8 @@
     </style>
 </head>
 <body>
+    <div class="background-animation" id="particles"></div>
+    
     <header>
         <div class="logo">
             <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23ff6b35'/%3E%3Cpath d='M30 50 L50 30 L70 50 L50 70 Z' fill='white'/%3E%3C/svg%3E" alt="LampRP">
@@ -530,15 +607,65 @@
     </section>
 
     <footer>
-        <div class="social-links">
-            <a href="#"><i class="fab fa-discord"></i></a>
-            <a href="#"><i class="fab fa-steam"></i></a>
-            <a href="#"><i class="fab fa-vk"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
-        </div>
+        <a href="https://discord.gg/VtJARNftNG" target="_blank" class="discord-link">
+            <i class="fab fa-discord"></i>
+        </a>
         <p>&copy; 2025 LampRP. Все права защищены. Garry's Mod — игра разработана Valve Corporation.</p>
         <p>Сайт разработан для проекта LampRP в Garry's Mod</p>
     </footer>
+
+    <script>
+        // Create animated background particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 60 + 10;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            createParticles();
+            
+            // Add scroll animation to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            const rulesItems = document.querySelectorAll('.rules-list li');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => observer.observe(card));
+            rulesItems.forEach(item => observer.observe(item));
+        });
+    </script>
 </body>
 </html>
 
